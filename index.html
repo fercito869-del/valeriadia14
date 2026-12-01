@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una flor para ti</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #28133e, #10091d 65%, #03020a);
+  color: #f5e8ff;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 18px 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: #9d54d8;
+  filter: blur(110px);
+  opacity: .22;
+  top: 24%;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: .13; transform: scale(.85); }
+  to { opacity: .32; transform: scale(1.15); }
+}
+
+svg {
+  position: relative;
+  z-index: 2;
+  width: min(94vw, 560px);
+  height: min(65vh, 570px);
+  overflow: visible;
+}
+
+.petal {
+  opacity: 0;
+  animation: bloom 1.5s ease-out forwards;
+}
+
+.petal:nth-child(1) { animation-delay: .4s; }
+.petal:nth-child(2) { animation-delay: .8s; }
+.petal:nth-child(3) { animation-delay: 1.2s; }
+.petal:nth-child(4) { animation-delay: 1.6s; }
+.petal:nth-child(5) { animation-delay: 2s; }
+.petal:nth-child(6) { animation-delay: 2.4s; }
+
+@keyframes bloom {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.flower {
+  transform-origin: 300px 350px;
+  animation: sway 6s ease-in-out 4s infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.leaf {
+  opacity: 0;
+  animation: bloom 2s ease 2.5s forwards;
+}
+
+.stamen {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: draw 2s ease 3s forwards;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.heart {
+  opacity: 0;
+  animation: bloom 1.5s ease 3.5s forwards;
+}
+
+#message {
+  z-index: 3;
+  position: relative;
+  max-width: 580px;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: clamp(18px, 4vw, 27px);
+  line-height: 1.6;
+  color: #ead6ff;
+  text-shadow: 0 0 12px #a66bff, 0 0 28px #8b43d0;
+  opacity: 0;
+  animation: showMessage 2.5s ease 5s forwards;
+}
+
+@keyframes showMessage {
+  to { opacity: 1; }
+}
+
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e6c7ff;
+  box-shadow: 0 0 10px 3px #a96be8;
+  animation: rise linear infinite;
+  z-index: 1;
+}
+
+@keyframes rise {
+  from { transform: translateY(30px); opacity: 0; }
+  20% { opacity: .9; }
+  80% { opacity: .7; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+@media (max-height: 650px) {
+  svg { height: 58vh; }
+  #message { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+  <div class="glow"></div>
+
+  <svg viewBox="0 0 600 650" role="img" aria-label="Lirio violeta floreciendo">
+    <defs>
+      <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f2d8ff"/>
+        <stop offset="35%" stop-color="#c18bea"/>
+        <stop offset="70%" stop-color="#853dbd"/>
+        <stop offset="100%" stop-color="#46205f"/>
+      </linearGradient>
+
+      <linearGradient id="innerPetal" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#e8c5ff"/>
+        <stop offset="45%" stop-color="#ae68dc"/>
+        <stop offset="100%" stop-color="#572577"/>
+      </linearGradient>
+
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#a4d48c"/>
+        <stop offset="55%" stop-color="#397c51"/>
+        <stop offset="100%" stop-color="#143a2e"/>
+      </linearGradient>
+
+      <radialGradient id="gold">
+        <stop offset="0%" stop-color="#fff4c0"/>
+        <stop offset="100%" stop-color="#d89542"/>
+      </radialGradient>
+    </defs>
+
+    <g class="flower">
+
+      <!-- Tallo -->
+      <path d="M300 350 C295 440 310 535 300 635"
+        fill="none" stroke="#477b4c" stroke-width="9"
+        stroke-linecap="round"/>
+
+      <!-- Hojas -->
+      <g class="leaf">
+        <path d="M300 520 C225 440 135 465 125 500
+          C180 565 255 555 300 520Z"
+          fill="url(#leaf)" stroke="#8dbd7b" stroke-width="2"/>
+        <path d="M300 520 Q210 495 140 495"
+          fill="none" stroke="#c1e6a0" stroke-width="2" opacity=".6"/>
+
+        <path d="M300 570 C370 490 450 505 470 535
+          C410 595 345 600 300 570Z"
+          fill="url(#leaf)" stroke="#8dbd7b" stroke-width="2"/>
+        <path d="M300 570 Q390 535 455 530"
+          fill="none" stroke="#c1e6a0" stroke-width="2" opacity=".6"/>
+      </g>
+
+      <!-- Seis pétalos, con sus rotaciones conservadas -->
+      <g transform="translate(300 350)">
+
+        <!-- Pétalos exteriores -->
+        <g class="petal" transform="rotate(0)">
+          <path d="M0 0 C-85 -65 -95 -205 0 -290
+            C95 -205 85 -65 0 0Z"
+            fill="url(#petal)" stroke="#e4c1ff" stroke-width="2"/>
+          <path d="M0 -12 Q-12 -155 0 -275"
+            fill="none" stroke="#f8eaff" stroke-width="2" opacity=".7"/>
+        </g>
+
+        <g class="petal" transform="rotate(120)">
+          <path d="M0 0 C-85 -65 -95 -205 0 -290
+            C95 -205 85 -65 0 0Z"
+            fill="url(#petal)" stroke="#e4c1ff" stroke-width="2"/>
+          <path d="M0 -12 Q-12 -155 0 -275"
+            fill="none" stroke="#f8eaff" stroke-width="2" opacity=".7"/>
+        </g>
+
+        <g class="petal" transform="rotate(240)">
+          <path d="M0 0 C-85 -65 -95 -205 0 -290
+            C95 -205 85 -65 0 0Z"
+            fill="url(#petal)" stroke="#e4c1ff" stroke-width="2"/>
+          <path d="M0 -12 Q-12 -155 0 -275"
+            fill="none" stroke="#f8eaff" stroke-width="2" opacity=".7"/>
+        </g>
+
+        <!-- Pétalos interiores -->
+        <g class="petal" transform="rotate(60)">
+          <path d="M0 0 C-70 -55 -85 -175 0 -255
+            C85 -175 70 -55 0 0Z"
+            fill="url(#innerPetal)" stroke="#e9caff" stroke-width="2"/>
+          <path d="M0 -10 Q-8 -130 0 -240"
+            fill="none" stroke="#f7e5ff" stroke-width="2" opacity=".7"/>
+        </g>
+
+        <g class="petal" transform="rotate(180)">
+          <path d="M0 0 C-70 -55 -85 -175 0 -255
+            C85 -175 70 -55 0 0Z"
+            fill="url(#innerPetal)" stroke="#e9caff" stroke-width="2"/>
+          <path d="M0 -10 Q-8 -130 0 -240"
+            fill="none" stroke="#f7e5ff" stroke-width="2" opacity=".7"/>
+        </g>
+
+        <g class="petal" transform="rotate(300)">
+          <path d="M0 0 C-70 -55 -85 -175 0 -255
+            C85 -175 70 -55 0 0Z"
+            fill="url(#innerPetal)" stroke="#e9caff" stroke-width="2"/>
+          <path d="M0 -10 Q-8 -130 0 -240"
+            fill="none" stroke="#f7e5ff" stroke-width="2" opacity=".7"/>
+        </g>
+
+        <!-- Manchitas naturales de los pétalos -->
+        <g fill="#f8e2ff" opacity=".75">
+          <circle cx="0" cy="-115" r="4"/>
+          <circle cx="-13" cy="-130" r="3"/>
+          <circle cx="14" cy="-142" r="3"/>
+          <circle cx="-22" cy="-155" r="3"/>
+          <circle cx="22" cy="-165" r="3"/>
+        </g>
+
+        <!-- Estambres dorados -->
+        <g fill="none" stroke="#e8b45e" stroke-width="3.5"
+           stroke-linecap="round">
+          <path class="stamen" d="M0 0 Q-45 -70 -85 -110"/>
+          <path class="stamen" d="M0 0 Q-28 -90 -35 -135"/>
+          <path class="stamen" d="M0 0 Q0 -90 0 -145"/>
+          <path class="stamen" d="M0 0 Q28 -90 35 -135"/>
+          <path class="stamen" d="M0 0 Q45 -70 85 -110"/>
+        </g>
+
+        <g class="heart" fill="url(#gold)">
+          <ellipse cx="-85" cy="-110" rx="8" ry="12" transform="rotate(-35 -85 -110)"/>
+          <ellipse cx="-35" cy="-135" rx="8" ry="12" transform="rotate(-15 -35 -135)"/>
+          <ellipse cx="0" cy="-145" rx="8" ry="12"/>
+          <ellipse cx="35" cy="-135" rx="8" ry="12" transform="rotate(15 35 -135)"/>
+          <ellipse cx="85" cy="-110" rx="8" ry="12" transform="rotate(35 85 -110)"/>
+          <circle cx="0" cy="0" r="11"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <div id="message">
+    Si las flores pudieran sentir envidia, todas envidiarían tu belleza; porque ni la más hermosa de ellas podría compararse contigo.
+  </div>
+</div>
+
+<script>
+const scene = document.querySelector(".scene");
+
+for (let i = 0; i < 45; i++) {
+  const star = document.createElement("div");
+  star.className = "sparkle";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = (30 + Math.random() * 80) + "%";
+  star.style.animationDuration = (6 + Math.random() * 8) + "s";
+  star.style.animationDelay = (Math.random() * 8) + "s";
+  scene.appendChild(star);
+}
+</script>
+</body>
+</html>
